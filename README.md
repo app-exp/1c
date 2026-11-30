@@ -20,6 +20,6 @@ Link: https://app-exp.github.io/1c/
 
 ## Товарные знаки / Trademarks
 
-"1С" и "1С:Предприятие" — товарные знаки фирмы "1С" ([1c.ru](https://1c.ru)). Сайт не является официальным ресурсом 1С.
+"1С" и "1С:Предприятие" — товарные знаки [фирмы "1С"](https://1c.ru). Сайт не является официальным ресурсом 1С.
 
-"1C" and "1C:Enterprise" are trademarks of "1C" Company ([1c.ru](https://1c.ru)). This site is not an official 1C resource.
+"1C" and "1C:Enterprise" are trademarks of ["1C" Company](https://1c.ru). This site is not an official 1C resource.
