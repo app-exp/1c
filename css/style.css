@@ -198,7 +198,12 @@ html[data-theme="dark"] .icon-moon { display: block; }
 }
 .lang-btn.active { background: var(--accent); color: var(--on-accent); }
 
-.palette { position: relative; }
+.palette {
+  position: relative;
+  opacity: 0; transform: translateY(6px) scale(0.85); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.palette.show { opacity: 1; transform: none; pointer-events: auto; }
 .palette-dot {
   width: 18px; height: 18px; border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));

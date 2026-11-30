@@ -121,6 +121,7 @@ const I18N = {
     'footer.disclaimerLink': 'фирмы "1С"',
     'footer.disclaimer2': '. Сайт не является официальным ресурсом 1С.',
     'misc.palette': 'Цвет темы',
+    'misc.paletteToggle': 'Показать выбор цвета',
     'misc.theme': 'Переключить тему',
     'misc.menu': 'Меню',
     'misc.top': 'Наверх',
@@ -236,6 +237,7 @@ const I18N = {
     'footer.disclaimerLink': '"1C" Company',
     'footer.disclaimer2': '. This site is not an official 1C resource.',
     'misc.palette': 'Theme color',
+    'misc.paletteToggle': 'Show color picker',
     'misc.theme': 'Toggle theme',
     'misc.menu': 'Menu',
     'misc.top': 'Back to top',
@@ -421,16 +423,37 @@ function initUi() {
   $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   const pop = $('#palettePop');
+  const palette = $('#palette');
+  const trigger = $('#paletteTrigger');
+  const triggerLabels = () => document.documentElement.lang === 'ru'
+    ? { show: 'Показать выбор цвета', hide: 'Скрыть выбор цвета' }
+    : { show: 'Show color picker', hide: 'Hide color picker' };
+  const hidePalette = () => {
+    palette.classList.remove('show');
+    pop.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', triggerLabels().show);
+  };
+  const showPalette = () => {
+    palette.classList.add('show');
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-label', triggerLabels().hide);
+  };
+  trigger.addEventListener('click', () => {
+    palette.classList.contains('show') ? hidePalette() : showPalette();
+  });
   $('#paletteBtn').addEventListener('click', e => {
     e.stopPropagation();
     pop.hidden = !pop.hidden;
   });
   document.addEventListener('click', e => {
-    if (!pop.hidden && !e.target.closest('#palette')) pop.hidden = true;
+    if (!pop.hidden || palette.classList.contains('show')) {
+      if (!e.target.closest('#palette')) hidePalette();
+    }
   });
   $$('.swatch').forEach(s => s.addEventListener('click', () => {
     setColor(s.dataset.swatch);
-    pop.hidden = true;
+    hidePalette();
   }));
 
   $('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
