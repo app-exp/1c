@@ -423,33 +423,25 @@ function initUi() {
   $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   const pop = $('#palettePop');
-  const palette = $('#palette');
   const trigger = $('#paletteTrigger');
   const triggerLabels = () => document.documentElement.lang === 'ru'
     ? { show: 'Показать выбор цвета', hide: 'Скрыть выбор цвета' }
     : { show: 'Show color picker', hide: 'Hide color picker' };
   const hidePalette = () => {
-    palette.classList.remove('show');
     pop.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-label', triggerLabels().show);
   };
   const showPalette = () => {
-    palette.classList.add('show');
+    pop.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-label', triggerLabels().hide);
   };
   trigger.addEventListener('click', () => {
-    palette.classList.contains('show') ? hidePalette() : showPalette();
-  });
-  $('#paletteBtn').addEventListener('click', e => {
-    e.stopPropagation();
-    pop.hidden = !pop.hidden;
+    pop.hidden ? showPalette() : hidePalette();
   });
   document.addEventListener('click', e => {
-    if (!pop.hidden || palette.classList.contains('show')) {
-      if (!e.target.closest('#palette')) hidePalette();
-    }
+    if (!pop.hidden && !e.target.closest('#palette, #paletteTrigger')) hidePalette();
   });
   $$('.swatch').forEach(s => s.addEventListener('click', () => {
     setColor(s.dataset.swatch);
