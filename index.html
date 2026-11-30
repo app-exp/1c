@@ -149,20 +149,7 @@
               <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
               <span class="code-title" data-i18n="code.title">Пример запроса · СКД</span>
             </div>
-            <pre class="code-body"><code><span class="c-kw">Процедура</span> СформироватьОтчёт() <span class="c-kw">Экспорт</span>
-
-    Запрос = <span class="c-kw">Новый</span> <span class="c-type">Запрос</span>;
-    Запрос.Текст = <span class="c-str">"ВЫБРАТЬ
-        |   Товары.Номенклатура <span class="c-kw">КАК</span> Номенклатура,
-        |   <span class="c-fn">СУММА</span>(Товары.Сумма) <span class="c-kw">КАК</span> Сумма
-        |<span class="c-kw">ИЗ</span>
-        |   Документ.РеализацияТоваров.Товары <span class="c-kw">КАК</span> Товары
-        |<span class="c-kw">СГРУППИРОВАТЬ</span> <span class="c-kw">ПО</span>
-        |   Товары.Номенклатура"</span>;
-
-    Результат = Запрос.<span class="c-fn">Выполнить</span>();
-
-<span class="c-kw">КонецПроцедуры</span></code></pre>
+            <pre class="code-body"><code data-i18n-html="code.body"><span class="c-kw">Функция</span> ПолучитьВидОперации(Соединение, ВидОперацииCom) <span class="c-kw">Экспорт</span><br><br>    ИмяПеречисления = ВидОперацииCom.<span class="c-fn">Metadata</span>().Имя;<br>    Индекс = Соединение.Перечисления[ИмяПеречисления].<span class="c-fn">Индекс</span>(ВидОперацииCom);<br>    ИмяЭлементаПеречисления = Метаданные.Перечисления[ИмяПеречисления].EnumValues.<span class="c-fn">Get</span>(Индекс).Имя;<br>    ЗначениеПеречисления = Перечисления[ИмяПеречисления][ИмяЭлементаПеречисления];<br><br>    <span class="c-kw">Возврат</span> ЗначениеПеречисления;<br><span class="c-kw">КонецФункции</span></code></pre>
             <div class="code-tag" data-i18n="code.tag">1С:Предприятие 8.3</div>
           </div>
           <div class="float-chip chip-1" data-i18n="chip.1">"1С:Специалист" × 4 сертификата</div>

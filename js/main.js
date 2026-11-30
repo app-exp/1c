@@ -34,8 +34,9 @@ const I18N = {
     'stat.2': 'выполненных задач',
     'stat.3': 'часов сопровождения',
     'stat.4': 'реакция на заявки',
-    'code.title': 'Пример запроса · СКД',
+    'code.title': 'Пример функции · COM',
     'code.tag': '1С:Предприятие 8.3',
+    'code.body': '<span class="c-kw">Функция</span> ПолучитьВидОперации(Соединение, ВидОперацииCom) <span class="c-kw">Экспорт</span><br><br>    ИмяПеречисления = ВидОперацииCom.<span class="c-fn">Metadata</span>().Имя;<br>    Индекс = Соединение.Перечисления[ИмяПеречисления].<span class="c-fn">Индекс</span>(ВидОперацииCom);<br>    ИмяЭлементаПеречисления = Метаданные.Перечисления[ИмяПеречисления].EnumValues.<span class="c-fn">Get</span>(Индекс).Имя;<br>    ЗначениеПеречисления = Перечисления[ИмяПеречисления][ИмяЭлементаПеречисления];<br><br>    <span class="c-kw">Возврат</span> ЗначениеПеречисления;<br><span class="c-kw">КонецФункции</span>',
     'chip.1': '"1С:Специалист" × 4 сертификата',
     'chip.2': 'RU / EN · SLA 1 час',
     'about.kicker': 'Обо мне',
@@ -148,8 +149,9 @@ const I18N = {
     'stat.2': 'completed tasks',
     'stat.3': 'hours of maintenance',
     'stat.4': 'response to requests',
-    'code.title': 'Sample query · ACS',
+    'code.title': 'Function example · COM',
     'code.tag': '1C:Enterprise 8.3',
+    'code.body': '<span class="c-kw">Function</span> GetOperationType(Connection, OperationTypeCom) <span class="c-kw">Export</span><br><br>    EnumName = OperationTypeCom.<span class="c-fn">Metadata</span>().Name;<br>    Index = Connection.Enums[EnumName].<span class="c-fn">IndexOf</span>(OperationTypeCom);<br>    EnumElementName = Metadata.Enums[EnumName].EnumValues.<span class="c-fn">Get</span>(Index).Name;<br>    EnumValue = Enums[EnumName][EnumElementName];<br><br>    <span class="c-kw">Return</span> EnumValue;<br><span class="c-kw">EndFunction</span>',
     'chip.1': '"1C:Specialist" × 4 certificates',
     'chip.2': 'RU / EN · 1h SLA',
     'about.kicker': 'About',
@@ -258,6 +260,7 @@ function setLang(lang) {
   const dict = I18N[lang];
   document.documentElement.lang = lang;
   $$('[data-i18n]').forEach(el => { el.textContent = dict[el.dataset.i18n] ?? el.textContent; });
+  $$('[data-i18n-html]').forEach(el => { el.innerHTML = dict[el.dataset.i18nHtml] ?? el.innerHTML; });
   $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', dict[el.dataset.i18nAria] ?? ''); });
   document.title = dict.title;
   const meta = $('meta[name="description"]');
