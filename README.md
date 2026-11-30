@@ -1,4 +1,4 @@
-# Лендинг программиста 1С · 1C Developer Landing
+﻿# Лендинг программиста 1С · 1C Developer Landing
 
 [![Telegram Bot](https://img.shields.io/badge/Telegram%20Bot-%40serv__1c__bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/serv_1c_bot)
 
