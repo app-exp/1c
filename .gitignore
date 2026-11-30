@@ -1,0 +1,29 @@
+# --- Системные файлы ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE и редакторы ---
+.idea/
+.vscode/
+*.swp
+*~
+*.sublime-project
+*.sublime-workspace
+
+# --- Зависимости и сборка ---
+node_modules/
+dist/
+build/
+package-lock.json
+
+# --- Логи и временные файлы ---
+*.log
+tmp/
+temp/
+*.tmp
+
+# --- Прочее ---
+*.zip
+*.rar
+*.bak

@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-color="blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Программист 1С — разработка, сопровождение и поддержка</title>
+  <meta name="description" content="Сертифицированный программист 1С. Разработка, доработка, сопровождение и поддержка конфигураций 1С:Предприятие 8.3. Работа на русском и английском. Напишите боту @serv_1c_bot.">
+  <meta property="og:title" content="Программист 1С — разработка, сопровождение и поддержка">
+  <meta property="og:description" content="Сертифицированный программист 1С. Разработка и сопровождение конфигураций. Напишите боту @serv_1c_bot.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Фоновые декорации ===== -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- ===== Навигация ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">1С</span>
+        <span class="logo-text" data-i18n="logo.text">Программист 1С</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-i18n="nav.about">Обо мне</a>
+        <a href="#services" data-i18n="nav.services">Услуги</a>
+        <a href="#skills" data-i18n="nav.skills">Навыки</a>
+        <a href="#process" data-i18n="nav.process">Процесс</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="palette" id="palette">
+          <button class="icon-btn" id="paletteBtn" aria-label="Цвет темы" data-i18n-aria="misc.palette">
+            <span class="palette-dot"></span>
+          </button>
+          <div class="palette-pop" id="palettePop" hidden>
+            <button class="swatch" data-swatch="blue" style="--s:#3b82f6" aria-label="Синий" title="Синий"></button>
+            <button class="swatch" data-swatch="yellow" style="--s:#f2b705" aria-label="Жёлтый (фирменный 1С)" title="Жёлтый (фирменный 1С)"></button>
+            <button class="swatch" data-swatch="red" style="--s:#ef4444" aria-label="Красный (фирменный 1С)" title="Красный (фирменный 1С)"></button>
+            <button class="swatch" data-swatch="green" style="--s:#10b981" aria-label="Зелёный" title="Зелёный"></button>
+            <button class="swatch" data-swatch="violet" style="--s:#8b5cf6" aria-label="Фиолетовый" title="Фиолетовый"></button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="themeBtn" aria-label="Переключить тему" data-i18n-aria="misc.theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Язык">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a class="btn btn-small nav-cta" href="https://t.me/serv_1c_bot" target="_blank" rel="noopener" data-i18n="nav.cta">Написать в бот</a>
+
+        <button class="icon-btn burger" id="burger" aria-label="Меню" data-i18n-aria="misc.menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge reveal">
+            <span class="badge-dot"></span>
+            <span data-i18n="hero.badge">Сертифицированный специалист 1С</span>
+          </div>
+
+          <h1 class="hero-title reveal d1">
+            <span data-i18n="hero.t1">Разработка, сопровождение</span><br>
+            <span data-i18n="hero.t2">и поддержка</span> <span class="grad-text">1С</span>
+          </h1>
+
+          <p class="hero-typed reveal d2"><span data-i18n="hero.typedPrefix">Автоматизирую:</span> <span class="typed" id="typed"></span><span class="caret"></span></p>
+
+          <p class="hero-text reveal d3" data-i18n="hero.text">
+            Разрабатываю, дорабатываю и сопровождаю конфигурации «1С:Предприятие 8.3» —
+            от небольших правок до комплексной автоматизации учёта. Работаю на русском и английском.
+          </p>
+
+          <div class="hero-actions reveal d4">
+            <a class="btn" href="https://t.me/serv_1c_bot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 2.4 12.1c-.9.4-.9 1.6 0 2l4.5 1.4 1.7 5.2c.3.8 1.3 1 2 .4l2.4-2.1 4.5 3.3c.7.5 1.6.2 1.9-.6l3-15.1c.3-1-.6-1.8-1.5-1.4zM8.3 13.4l9.5-6.1c.4-.2.8.3.5.6l-7.7 7.5-.3 3-1.4-4.2c-.2-.4-.3-.6-.6-.8z"/></svg>
+              <span data-i18n="hero.ctaBot">Написать в Telegram</span>
+            </a>
+            <a class="btn btn-ghost" href="#services" data-i18n="hero.ctaServices">Услуги и цены</a>
+          </div>
+
+          <div class="hero-stats reveal d5">
+            <div class="stat">
+              <div class="stat-num"><span data-count="8">0</span><span class="stat-plus">+</span></div>
+              <div class="stat-label" data-i18n="stat.1">лет опыта с 1С</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span data-count="150">0</span><span class="stat-plus">+</span></div>
+              <div class="stat-label" data-i18n="stat.2">выполненных задач</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span data-count="2000">0</span><span class="stat-plus">+</span></div>
+              <div class="stat-label" data-i18n="stat.3">часов сопровождения</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span>24</span><span class="stat-plus">/7</span></div>
+              <div class="stat-label" data-i18n="stat.4">реакция на заявки</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal d3">
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+              <span class="code-title" data-i18n="code.title">Пример запроса · СКД</span>
+            </div>
+            <pre class="code-body"><code><span class="c-kw">Процедура</span> СформироватьОтчёт() <span class="c-kw">Экспорт</span>
+
+    Запрос = <span class="c-kw">Новый</span> <span class="c-type">Запрос</span>;
+    Запрос.Текст = <span class="c-str">"ВЫБРАТЬ
+        |   Товары.Номенклатура <span class="c-kw">КАК</span> Номенклатура,
+        |   <span class="c-fn">СУММА</span>(Товары.Сумма) <span class="c-kw">КАК</span> Сумма
+        |<span class="c-kw">ИЗ</span>
+        |   Документ.РеализацияТоваров.Товары <span class="c-kw">КАК</span> Товары
+        |<span class="c-kw">СГРУППИРОВАТЬ</span> <span class="c-kw">ПО</span>
+        |   Товары.Номенклатура"</span>;
+
+    Результат = Запрос.<span class="c-fn">Выполнить</span>();
+
+<span class="c-kw">КонецПроцедуры</span></code></pre>
+            <div class="code-tag" data-i18n="code.tag">1С:Предприятие 8.3</div>
+          </div>
+          <div class="float-chip chip-1" data-i18n="chip.1">«1С:Специалист» × 4 сертификата</div>
+          <div class="float-chip chip-2" data-i18n="chip.2">RU / EN · SLA 1 час</div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-hidden="true"><span></span></a>
+    </section>
+
+    <!-- ===== Обо мне ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="about.kicker">Обо мне</span>
+          <h2 data-i18n="about.title">Сертифицированный программист с опытом на двух языках</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal d1">
+            <p data-i18n="about.p1">Занимаюсь разработкой, сопровождением и поддержкой конфигураций «1С:Предприятие 8.3» — от типовых решений до сложных интеграций. Имею 4 сертификата «1С:Специалист» — Платформа, ЗиУП, Бухгалтерия и Управление торговлей — и подтверждённый опыт внедрения и доработки учётных систем.</p>
+            <p data-i18n="about.p2">Работаю с клиентами из России и из-за рубежа: свободно веду документацию, переписку и звонки на русском и английском языках. Люблю чистый код, регламентные операции и предсказуемый результат.</p>
+          </div>
+          <div class="about-points reveal d2">
+            <div class="point"><span class="point-ico">✓</span><span data-i18n="about.point1">Четыре сертификата «1С:Специалист»</span></div>
+            <div class="point"><span class="point-ico">✓</span><span data-i18n="about.point2">Работа на русском и английском</span></div>
+            <div class="point"><span class="point-ico">✓</span><span data-i18n="about.point3">Современный стек: БСП, расширения, Git</span></div>
+            <div class="point"><span class="point-ico">✓</span><span data-i18n="about.point4">Сопровождение по SLA с отчётностью</span></div>
+            <div class="point"><span class="point-ico">✓</span><span data-i18n="about.point5">Оформление по договору с самозанятым (по законам РФ)</span></div>
+          </div>
+        </div>
+
+        <div class="certs">
+          <div class="cert reveal d1">
+            <span class="cert-badge">1С:Специалист</span>
+            <span class="cert-name" data-i18n="certs.c1">Платформа</span>
+          </div>
+          <div class="cert reveal d2">
+            <span class="cert-badge">1С:Специалист</span>
+            <span class="cert-name" data-i18n="certs.c2">ЗиУП — зарплата и кадры</span>
+          </div>
+          <div class="cert reveal d3">
+            <span class="cert-badge">1С:Специалист</span>
+            <span class="cert-name" data-i18n="certs.c3">Бухгалтерия</span>
+          </div>
+          <div class="cert reveal d4">
+            <span class="cert-badge">1С:Специалист</span>
+            <span class="cert-name" data-i18n="certs.c4">Управление торговлей</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Услуги ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="services.kicker">Услуги</span>
+          <h2 data-i18n="services.title">Три направления — полный цикл работы с 1С</h2>
+          <p class="section-sub" data-i18n="services.subtitle">Беру на себя всё: от постановки задачи до обновлений и быстрой поддержки.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card reveal d1">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
+            <h3 data-i18n="services.s1.title">Разработка</h3>
+            <p data-i18n="services.s1.text">Новые конфигурации, доработка типовых, отчёты и интеграции любой сложности.</p>
+            <ul>
+              <li data-i18n="services.s1.l1">Доработка типовых: БП, УТ, ЗиУП, ERP</li>
+              <li data-i18n="services.s1.l2">Отчёты и СКД любой сложности</li>
+              <li data-i18n="services.s1.l3">Интеграции: REST, SOAP, обмены</li>
+              <li data-i18n="services.s1.l4">Расширения конфигураций</li>
+            </ul>
+          </article>
+
+          <article class="card reveal d2">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+            <h3 data-i18n="services.s2.title">Сопровождение</h3>
+            <p data-i18n="services.s2.text">Регулярное обслуживание баз, чтобы всё работало стабильно и предсказуемо.</p>
+            <ul>
+              <li data-i18n="services.s2.l1">Обновления конфигураций и платформы</li>
+              <li data-i18n="services.s2.l2">Резервное копирование и контроль</li>
+              <li data-i18n="services.s2.l3">Регламентные операции и закрытие месяца</li>
+              <li data-i18n="services.s2.l4">Аудит и оптимизация производительности</li>
+            </ul>
+          </article>
+
+          <article class="card reveal d3">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a3 3 0 0 1 3-3h2l1.5-3a2 2 0 0 1 1.8-1h1.4a2 2 0 0 1 1.8 1L16 11h2a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 16v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M8 21v-4"/></svg></div>
+            <h3 data-i18n="services.s3.title">Поддержка</h3>
+            <p data-i18n="services.s3.text">Оперативная помощь, когда что-то идёт не так: консультации, ошибки, аварии.</p>
+            <ul>
+              <li data-i18n="services.s3.l1">Консультации пользователей</li>
+              <li data-i18n="services.s3.l2">Исправление ошибок и аварий</li>
+              <li data-i18n="services.s3.l3">Удалённое подключение к вашей базе</li>
+              <li data-i18n="services.s3.l4">Ответ в течение 1 часа (SLA)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Навыки ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="skills.kicker">Навыки</span>
+          <h2 data-i18n="skills.title">Стек и инструменты</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill reveal d1">
+            <div class="skill-head"><span data-i18n="skills.s1">1С:Предприятие 8.3 (БП, УТ, ЗиУП, ERP)</span><span class="skill-val">98%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="98"></div></div>
+          </div>
+          <div class="skill reveal d2">
+            <div class="skill-head"><span data-i18n="skills.s2">СКД, отчёты, управляемые формы</span><span class="skill-val">95%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="95"></div></div>
+          </div>
+          <div class="skill reveal d1">
+            <div class="skill-head"><span data-i18n="skills.s3">БСП, расширения, библиотеки</span><span class="skill-val">90%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="90"></div></div>
+          </div>
+          <div class="skill reveal d2">
+            <div class="skill-head"><span data-i18n="skills.s4">HTTP-сервисы, REST/SOAP, обмены</span><span class="skill-val">92%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="92"></div></div>
+          </div>
+          <div class="skill reveal d1">
+            <div class="skill-head"><span data-i18n="skills.s5">SQL, PostgreSQL, MS SQL</span><span class="skill-val">85%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="85"></div></div>
+          </div>
+          <div class="skill reveal d2">
+            <div class="skill-head"><span data-i18n="skills.s6">Веб-клиент, HTML/JS внутри 1С</span><span class="skill-val">80%</span></div>
+            <div class="bar"><div class="bar-fill" data-level="80"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Процесс ===== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="process.kicker">Процесс</span>
+          <h2 data-i18n="process.title">Как проходит работа</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal d1">
+            <div class="step-num">01</div>
+            <h3 data-i18n="process.s1t">Заявка</h3>
+            <p data-i18n="process.s1d">Вы описываете задачу боту @serv_1c_bot или по почте.</p>
+          </div>
+          <div class="step reveal d2">
+            <div class="step-num">02</div>
+            <h3 data-i18n="process.s2t">Оценка</h3>
+            <p data-i18n="process.s2d">Анализирую задачу и фиксирую срок и стоимость.</p>
+          </div>
+          <div class="step reveal d3">
+            <div class="step-num">03</div>
+            <h3 data-i18n="process.s3t">Реализация</h3>
+            <p data-i18n="process.s3d">Разрабатываю и тестирую на копии вашей базы.</p>
+          </div>
+          <div class="step reveal d4">
+            <div class="step-num">04</div>
+            <h3 data-i18n="process.s4t">Сдача и поддержка</h3>
+            <p data-i18n="process.s4d">Внедряю, обучаю пользователей и остаюсь на связи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="faq.kicker">FAQ</span>
+          <h2 data-i18n="faq.title">Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal d1">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q1">Сколько стоят услуги?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a1">Зависит от задачи: разработка — по фиксированной оценке, сопровождение — по месячному тарифу. Напишите боту — пришлю оценку в течение часа.</p></div>
+          </div>
+          <div class="faq-item reveal d2">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q2">Работаете ли удалённо?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a2">Да, подключаюсь удалённо по защищённому каналу. Это стандартный формат для 90% задач — быстро и безопасно.</p></div>
+          </div>
+          <div class="faq-item reveal d3">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q3">С какими конфигурациями работаете?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a3">Типовые — Бухгалтерия, Управление торговлей, ЗиУП, ERP, Документооборот, а также самописные конфигурации и доработки.</p></div>
+          </div>
+          <div class="faq-item reveal d4">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q4">Как быстро приступаете к задаче?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a4">Критичные ошибки — в тот же день, обычные задачи — в течение 1–3 рабочих дней после оценки.</p></div>
+          </div>
+          <div class="faq-item reveal d5">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q5">Что с гарантией?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a5">На доработки — гарантия 3 месяца. На сопровождение — SLA с фиксированным временем реакции.</p></div>
+          </div>
+          <div class="faq-item reveal d5">
+            <button class="faq-q" aria-expanded="false"><span data-i18n="faq.q6">Как оформляется сотрудничество?</span><span class="faq-ico"></span></button>
+            <div class="faq-a"><p data-i18n="faq.a6">Работаю официально как самозанятый по законам РФ: заключаем договор, выставляю чеки через приложение «Мой налог». Компании законно учитывают расходы, а вы получаете полный пакет закрывающих документов.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <span class="kicker" data-i18n="contact.kicker">Контакты</span>
+          <h2 data-i18n="contact.title">Начнём работать?</h2>
+          <p class="contact-text" data-i18n="contact.text">Напишите боту — он соберёт детали задачи и передаст мне. Отвечаю в течение часа в рабочее время.</p>
+
+          <a class="btn btn-big" href="https://t.me/serv_1c_bot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 2.4 12.1c-.9.4-.9 1.6 0 2l4.5 1.4 1.7 5.2c.3.8 1.3 1 2 .4l2.4-2.1 4.5 3.3c.7.5 1.6.2 1.9-.6l3-15.1c.3-1-.6-1.8-1.5-1.4zM8.3 13.4l9.5-6.1c.4-.2.8.3.5.6l-7.7 7.5-.3 3-1.4-4.2c-.2-.4-.3-.6-.6-.8z"/></svg>
+            <span data-i18n="contact.botBtn">Открыть @serv_1c_bot</span>
+          </a>
+
+          <div class="contact-links">
+            <a class="contact-link" id="contact-email" href="mailto:app-exp@hotmail.com">
+              <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <span><strong data-i18n="contact.emailTitle">Email</strong><small data-i18n="contact.emailText">Для подробных ТЗ и документов</small><em id="email-value">app-exp@hotmail.com</em></span>
+            </a>
+            <a class="contact-link" id="contact-phone" href="tel:+79369702373">
+              <span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span><strong data-i18n="contact.phoneTitle">Телефон</strong><small data-i18n="contact.phoneText">Для срочных вопросов</small><em id="phone-value">+7 (936) 970-23-73</em></span>
+            </a>
+            <a class="contact-link" id="contact-whatsapp" href="https://wa.me/995595949169" target="_blank" rel="noopener" hidden>
+              <span class="contact-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
+              <span><strong data-i18n="contact.waTitle">WhatsApp</strong><small data-i18n="contact.waText">Для зарубежных клиентов</small><em>+995 595 949 169</em></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-text" data-i18n="footer.text">Сертифицированный программист 1С · Разработка, сопровождение и поддержка</span>
+      <span class="footer-made">© <span id="year">2026</span> · <span data-i18n="footer.made">HTML/CSS/JS · GitHub Pages</span></span>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх" data-i18n-aria="misc.top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
