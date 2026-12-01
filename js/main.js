@@ -446,7 +446,7 @@ function initUi() {
   };
   const schedulePaletteHide = () => {
     cancelPaletteHide();
-    paletteTimer = setTimeout(() => { paletteTimer = null; hidePalette(); }, 5000);
+    paletteTimer = setTimeout(() => { paletteTimer = null; hidePalette(); }, 3000);
   };
   const paletteBox = $('#palette');
   paletteBox.addEventListener('mouseenter', cancelPaletteHide);
