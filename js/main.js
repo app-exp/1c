@@ -428,25 +428,44 @@ function initUi() {
     ? { show: 'Показать выбор цвета', hide: 'Скрыть выбор цвета' }
     : { show: 'Show color picker', hide: 'Hide color picker' };
   const hidePalette = () => {
+    cancelPaletteHide();
     pop.hidden = true;
+    document.documentElement.dataset.color = getInitialColor();
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-label', triggerLabels().show);
   };
   const showPalette = () => {
+    cancelPaletteHide();
     pop.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-label', triggerLabels().hide);
   };
+  let paletteTimer = null;
+  const cancelPaletteHide = () => {
+    if (paletteTimer) { clearTimeout(paletteTimer); paletteTimer = null; }
+  };
+  const schedulePaletteHide = () => {
+    cancelPaletteHide();
+    paletteTimer = setTimeout(() => { paletteTimer = null; hidePalette(); }, 5000);
+  };
+  const paletteBox = $('#palette');
+  paletteBox.addEventListener('mouseenter', cancelPaletteHide);
+  paletteBox.addEventListener('mouseleave', schedulePaletteHide);
   trigger.addEventListener('click', () => {
     pop.hidden ? showPalette() : hidePalette();
   });
   document.addEventListener('click', e => {
     if (!pop.hidden && !e.target.closest('#palette, #paletteTrigger')) hidePalette();
   });
-  $$('.swatch').forEach(s => s.addEventListener('click', () => {
-    setColor(s.dataset.swatch);
-    hidePalette();
-  }));
+  $$('.swatch').forEach(s => {
+    s.addEventListener('mouseenter', () => {
+      document.documentElement.dataset.color = s.dataset.swatch;
+    });
+    s.addEventListener('click', () => {
+      setColor(s.dataset.swatch);
+      hidePalette();
+    });
+  });
 
   $('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
